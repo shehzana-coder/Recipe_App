@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 // Import the secondpage.dart file
 import 'secondpage.dart';
 
@@ -8,9 +9,15 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      
       debugShowCheckedModeBanner: false, // Remove debug banner
       theme: ThemeData(primarySwatch: Colors.orange, fontFamily: 'Roboto'),
+      // Wrap the entire app in a mobile-frame widget for web
+      builder: (context, child) {
+        if (kIsWeb) {
+          return _MobileWebFrame(child: child!);
+        }
+        return child!;
+      },
       home: SplashScreen(),
     );
   }
@@ -125,6 +132,55 @@ class SplashScreen extends StatelessWidget {
                 child: Text(
                   'Get Started',
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// On web, constrains the app to a centered 390x844 mobile frame
+/// so it looks like a phone app instead of stretching full-browser.
+class _MobileWebFrame extends StatelessWidget {
+  final Widget child;
+  const _MobileWebFrame({required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF1a1a2e), // Dark background outside phone
+      body: Center(
+        child: Container(
+          width: 390,
+          height: 844,
+          clipBehavior: Clip.hardEdge,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(40),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.6),
+                blurRadius: 40,
+                spreadRadius: 10,
+              ),
+            ],
+          ),
+          child: Stack(
+            children: [
+              // The actual app content
+              child,
+              // Phone frame border overlay
+              IgnorePointer(
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(40),
+                    border: Border.all(
+                      color: Colors.white.withOpacity(0.15),
+                      width: 1.5,
+                    ),
+                  ),
                 ),
               ),
             ],
