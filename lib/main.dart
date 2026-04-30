@@ -80,7 +80,7 @@ class SplashScreen extends StatelessWidget {
                 'TastyBytes',
                 style: TextStyle(
                   color: const Color.fromARGB(255, 221, 11, 11),
-                  fontSize: 46,
+                  fontSize: 36,
                   fontFamily: 'Poppins',
                   fontWeight: FontWeight.w900,
                   shadows: [

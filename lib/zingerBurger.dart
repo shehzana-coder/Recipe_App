@@ -7,7 +7,7 @@ class ZingerBurgerDish extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           'Zinger Burger Recipe',
-          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
         ),
         centerTitle: true,
         backgroundColor: const Color.fromARGB(255, 200, 80, 20),
@@ -159,19 +159,19 @@ class ZingerBurgerDish extends StatelessWidget {
               padding: const EdgeInsets.only(left: 5.0),
               child: Text(
                 name,
-                style: TextStyle(fontSize: 19),
+                style: TextStyle(fontSize: 15),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
-          SizedBox(width: 20),
+          SizedBox(width: 10),
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
             child: Image.asset(
               imagePath,
-              width: 150,
-              height: 150,
+              width: 80,
+              height: 80,
               fit: BoxFit.cover,
             ),
           ),

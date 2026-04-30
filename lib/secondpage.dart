@@ -83,8 +83,7 @@ class RecipesPage extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
-                fontSize:
-                    22, // Slightly increased font size for better visibility
+                fontSize: 18,
               ),
             ),
           ),
