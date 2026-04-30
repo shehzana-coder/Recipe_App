@@ -118,7 +118,7 @@ class KarrahiDish extends StatelessWidget {
 
   Widget methodStep(String text) {
     return Container(
-      width: 530,
+      width: double.infinity,
       margin: const EdgeInsets.symmetric(vertical: 6.0),
       padding: const EdgeInsets.all(12.0),
       decoration: BoxDecoration(
@@ -137,7 +137,7 @@ class KarrahiDish extends StatelessWidget {
   Widget ingredientItem(String name, String imagePath) {
     return Container(
       // Fixed width instead of expanding to full width
-      width: 530,
+      width: double.infinity,
       margin: const EdgeInsets.symmetric(vertical: 12.0),
       padding: const EdgeInsets.all(12.0),
       decoration: BoxDecoration(

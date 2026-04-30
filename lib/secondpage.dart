@@ -98,7 +98,7 @@ class RecipesPage extends StatelessWidget {
         child: GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
-            childAspectRatio: 2.5,
+            childAspectRatio: 0.75,
             crossAxisSpacing: 15,
             mainAxisSpacing: 14,
           ),
