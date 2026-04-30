@@ -89,11 +89,46 @@ class KarrahiDish extends StatelessWidget {
                       "assets/images/butter.jpg",
                     ),
                   ),
+                  SizedBox(height: 30),
+                  Text(
+                    'Method',
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                    ),
+                    textAlign: TextAlign.center,
+                  ),
+                  SizedBox(height: 10),
+                  methodStep("1. Heat mustard oil in a pan. Add bayleaf and let it crackle."),
+                  methodStep("2. Add chicken and ginger garlic paste. Sauté until chicken turns white."),
+                  methodStep("3. Add salt, turmeric, and chilli powder. Mix well."),
+                  methodStep("4. Add tomato puree and cook until oil separates."),
+                  methodStep("5. Stir in curd and cook for another 5-10 minutes."),
+                  methodStep("6. Top with butter and serve hot."),
+                  SizedBox(height: 20),
                 ],
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget methodStep(String text) {
+    return Container(
+      width: 530,
+      margin: const EdgeInsets.symmetric(vertical: 6.0),
+      padding: const EdgeInsets.all(12.0),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 16, height: 1.5),
       ),
     );
   }

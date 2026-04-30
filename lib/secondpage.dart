@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
-import 'karrahi.dart'; // Importing the karrahi.dart file
+import 'karrahi.dart';       // Chicken Karrahi detail page
+import 'iceCream.dart';      // Ice Cream detail page
+import 'zingerBurger.dart';  // Zinger Burger detail page
+import 'chickenPizza.dart';  // Chicken Pizza detail page
+import 'pasta.dart';         // Pasta detail page
+import 'biryani.dart';       // Biryani detail page
 
 class RecipesPage extends StatelessWidget {
   final List<Recipe> recipes = [
@@ -43,6 +48,26 @@ class RecipesPage extends StatelessWidget {
       rating: 4.6,
       cost: '\$20',
     ),
+    Recipe(
+      id: '5',
+      name: 'Red Sauce Pasta',
+      imageUrl: 'assets/images/image5.jpg',
+      cookTime: '20 min',
+      difficulty: 'Medium',
+      description: 'Classic pasta with tangy tomato sauce.',
+      rating: 4.4,
+      cost: '\$12',
+    ),
+    Recipe(
+      id: '6',
+      name: 'Chicken Biryani',
+      imageUrl: 'assets/images/image6.jpg',
+      cookTime: '45 min',
+      difficulty: 'Hard',
+      description: 'Aromatic spiced rice with tender chicken.',
+      rating: 4.9,
+      cost: '\$18',
+    ),
   ];
 
   @override
@@ -77,28 +102,33 @@ class RecipesPage extends StatelessWidget {
             crossAxisSpacing: 15,
             mainAxisSpacing: 14,
           ),
-          itemCount: 4,
+          itemCount: recipes.length,
           itemBuilder: (context, index) {
             return GestureDetector(
               onTap: () {
-                if (recipes[index].name == 'Chicken Krrahi') {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder:
-                          (context) =>
-                              KarrahiDish(), // Navigate to karrahi.dart
-                    ),
-                  );
+                final name = recipes[index].name;
+                Widget page;
+
+                if (name == 'Chicken Krrahi') {
+                  page = KarrahiDish();
+                } else if (name == 'Ice Cream IN Vanila Flavour') {
+                  page = IceCreamDish();
+                } else if (name == 'Zinger Burger') {
+                  page = ZingerBurgerDish();
+                } else if (name == 'Chicken Pizza') {
+                  page = ChickenPizzaDish();
+                } else if (name == 'Red Sauce Pasta') {
+                  page = PastaDish();
+                } else if (name == 'Chicken Biryani') {
+                  page = BiryaniDish();
                 } else {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder:
-                          (context) => RecipeDetailPage(recipe: recipes[index]),
-                    ),
-                  );
+                  page = RecipeDetailPage(recipe: recipes[index]);
                 }
+
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => page),
+                );
               },
               child: Container(
                 margin: const EdgeInsets.symmetric(vertical: 8.0),
